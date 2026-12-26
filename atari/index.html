@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIMPLEX 1CH Suite — Atari ST / STe Audio Software (SIMPLEX, SIMPSTE, LIVEX, TRISYNTH)</title>
+<style>
+  :root {
+    --bg: #070910;
+    --panel: #101522;
+    --panel-2: #151c2e;
+    --border: #25324d;
+    --text: #e6edf7;
+    --muted: #93a4c3;
+    --cyan: #22d3ee;
+    --amber: #f59e0b;
+    --green: #22c55e;
+    --magenta: #e879f9;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at top, #131c33 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    line-height: 1.6;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Top Hardware Nav Bar */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(7, 9, 16, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--border);
+  }
+  .nav-wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #fff;
+  }
+  .brand span { color: var(--amber); }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  nav a {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--panel);
+    color: var(--text);
+  }
+  nav a:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    text-decoration: none;
+  }
+
+  main {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(180deg, #12192b 0%, #0b0f1b 100%);
+    border: 2px solid var(--border);
+    border-top: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 32px 26px;
+    margin-bottom: 36px;
+    text-align: center;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #0b1020;
+    color: var(--cyan);
+  }
+  .badge.amber { color: var(--amber); border-color: #6b4410; }
+  .badge.green { color: var(--green); border-color: #165930; }
+  .badge.mag { color: var(--magenta); border-color: #63246e; }
+
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    letter-spacing: 0.06em;
+    color: #fff;
+  }
+  .hero p {
+    max-width: 760px;
+    margin: 0 auto 22px;
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+  .hero-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    text-align: left;
+    margin-top: 22px;
+  }
+  .mini-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .mini-card h3 {
+    margin: 0 0 6px;
+    font-size: 0.98rem;
+    color: #fff;
+  }
+  .mini-card p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* Program Sections */
+  section.prog {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 26px 24px;
+    margin-bottom: 34px;
+  }
+  section.prog.simplex { border-top: 3px solid var(--cyan); }
+  section.prog.livex { border-top: 3px solid var(--amber); }
+  section.prog.trisynth { border-top: 3px solid var(--magenta); }
+  section.prog.specs { border-top: 3px solid var(--green); }
+
+  .prog-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .prog-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+    color: #fff;
+  }
+  .prog-tag {
+    font-size: 0.78rem;
+    color: var(--amber);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin: 18px 0 22px;
+  }
+  figure {
+    margin: 0;
+    background: #06080f;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  figcaption {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: #0b0f1b;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 14px;
+  }
+  .box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+  .box h3 {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+    color: var(--cyan);
+    letter-spacing: 0.04em;
+  }
+  .box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .box li { margin-bottom: 6px; }
+  .box li strong { color: #fff; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin-top: 14px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    background: #0b0f1b;
+    border: 1px solid var(--border);
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: #141d33;
+    color: var(--amber);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  tr:hover td { background: #121a2d; }
+  code {
+    background: #090d18;
+    border: 1px solid #22304d;
+    border-radius: 3px;
+    padding: 1px 5px;
+    color: var(--cyan);
+    font-size: 0.85em;
+  }
+
+  footer {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 18px 20px 40px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">ATARI ST // <span>SIMPLEX 1CH SUITE</span></div>
+    <nav>
+      <a href="#story">Story &amp; Credits</a>
+      <a href="#simplex">SIMPLEX &amp; SIMPSTE</a>
+      <a href="#livex">LIVEX</a>
+      <a href="#trisynth">TRISYNTH</a>
+      <a href="#engines">20 Synth Engines</a>
+      <a href="#specs">Specs &amp; Source</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge-row">
+      <span class="badge">PURE MOTOROLA 68000 ASM</span>
+      <span class="badge amber">YM2149 PSG + ATARI STE LMC1992</span>
+      <span class="badge green">50 HZ VBL / 200 HZ MIDI</span>
+      <span class="badge mag">DEVPAC 3 READY</span>
+    </div>
+    <h1>SIMPLEX &bull; LIVEX &bull; TRISYNTH</h1>
+    <p>
+      A complete native Atari ST / STFM / STe audio production, live performance, and MIDI hardware
+      synthesizer suite written in pure 68000 assembly. Compose 1-channel YM2149 acid, electro,
+      and C64-style tracks in <strong>SIMPLEX / SIMPSTE</strong>, perform them live with real-time
+      STe LMC1992 hardware EQ in <strong>LIVEX</strong>, or play your Atari ST as a 3-oscillator
+      MIDI synthesizer with <strong>TRISYNTH</strong>.
+    </p>
+
+    <div class="hero-cards">
+      <div class="mini-card">
+        <h3>SIMPLEX.PRG / SIMPSTE.PRG</h3>
+        <p>1-Channel YM2149 synth tracker with 20 engines, MPC-3000 groove, Ghost Echo, full-screen Instrument Editor, SNDH <code>.snd</code> export, and STe LMC1992 EQ (<code>SIMPSTE</code>).</p>
+      </div>
+      <div class="mini-card">
+        <h3>LIVEX.PRG</h3>
+        <p>50 Hz VBL live performance deck for <code>.1CH</code> modules: 32-instrument Mute/Solo pads, Pattern Loop &amp; Launch Queue, live Groove/Tempo/Vinyl Brake, and STe LMC1992 EQ sliders.</p>
+      </div>
+      <div class="mini-card">
+        <h3>TRISYNTH.PRG</h3>
+        <p>3-Oscillator monophonic MIDI synthesizer combining YM2149 hardware buzzers, square + noise, and MFP Timer SID-PWM with Universal ADSR, Glide, 8 presets, and MIDI CC Learn.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY & CREDITS -->
+  <section id="story" class="prog livex">
+    <div class="prog-header">
+      <h2>THE STORY: &ldquo;LESS IS MORE&rdquo;</h2>
+      <span class="prog-tag">BY CRAZY Q &bull; BASED ON TRIPLEX BY BIG ALEC &amp; DAMO</span>
+    </div>
+    <p>
+      <strong>Standing on the Shoulders of Legends:</strong> Everything in SIMPLEX is built on top
+      of the original <strong>TRIPLEX</strong> source code and replayer by <strong>Big Alec</strong>
+      and <strong>Damo</strong>. Without their rock-solid 68000 tracker foundation, YM2149 replayer,
+      and years of Atari ST scene craft, none of this would exist. All respect and credit to Big Alec
+      and Damo for creating the original engine that made this possible.
+    </p>
+    <div class="two-col">
+      <div class="box">
+        <h3>The Philosophy: Less Is More</h3>
+        <p style="margin:0; font-size:0.86rem; color:var(--text);">
+          Modern music software gives you unlimited tracks, unlimited plugins, and endless
+          distractions. On the Atari ST, constraints spark creativity &mdash; so the idea was to
+          push the YM2149 in the opposite direction: <strong>one single channel, 50 Hz VBL, zero
+          MFP audio timers.</strong> When you only have one channel, every kick, snare, acid
+          bassline, chord stab, formant vocal, and groove swing has to fight for its space and earn
+          its place in the mix &mdash; forcing tighter grooves, bolder sound design, and a raw,
+          punchy Atari ST sound.
+        </p>
+      </div>
+      <div class="box">
+        <h3>Vision + AI (100% Open With the Scene)</h3>
+        <p style="margin:0; font-size:0.86rem; color:var(--text);">
+          <strong>Crazy Q is not a 68000 programmer</strong> and cannot write Motorola 68000
+          assembly from scratch. Every idea, musical direction, sound design decision, bug hunt,
+          and real-hardware vs. Hatari ear test came from Crazy Q&rsquo;s vision of a dream
+          1-channel Atari ST tracker. To turn those ideas into working 68000 machine code that
+          runs on real Atari ST / STe hardware and assembles cleanly in HiSoft Devpac 3,
+          <strong>AI was used as a coding tool</strong> &mdash; letting a non-coder finally bring
+          the tools that lived in his head to life for the scene.
+        </p>
+      </div>
+    </div>
+    <p style="margin:16px 0 0; font-size:0.86rem; color:var(--amber);">
+      <em>Big thanks again to <strong>Big Alec</strong> and <strong>Damo</strong> for TRIPLEX, and huge respect to everyone keeping the Atari ST and YM2149 alive. Keep it 1 channel. Less is more. &mdash; <strong>Crazy Q</strong></em>
+    </p>
+  </section>
+
+  <!-- SIMPLEX & SIMPSTE -->
+  <section id="simplex" class="prog simplex">
+    <div class="prog-header">
+      <h2>SIMPLEX.PRG &amp; SIMPSTE.PRG</h2>
+      <span class="prog-tag">1-CHANNEL YM2149 SYNTH TRACKER &bull; ATARI ST / STE</span>
+    </div>
+    <p>
+      <strong>SIMPLEX</strong> pushes a single Atari ST YM2149 channel to its absolute limit using
+      <strong>20 built-in synthesis engines</strong> running at 50 Hz VBL with zero MFP audio timers.
+      <strong>SIMPSTE.PRG</strong> adds direct pattern-command control (<code>Lxy</code>) over the
+      Atari STe National Semiconductor <strong>LMC1992</strong> Microwire hardware Bass, Treble, and
+      Stereo Pan chip (~16 &micro;s per write, safely bypassed on plain ST/STFM).
+    </p>
+
+    <div class="shot-grid">
+      <figure>
+        <a href="screenshots/simplex_main.png" target="_blank"><img src="screenshots/simplex_main.png" width="960" height="600" alt="SIMPLEX.PRG Main Tracker Screen"></a>
+        <figcaption>SIMPLEX.PRG main screen (320&times;200&times;16): 64-row pattern view, Song Map, custom <code>NAM1</code> Quick-Rack, Master Speed widget (<code>SPD 08 / BPM 83</code>), live CPU% meter, and <code>.SN1</code> loader.</figcaption>
+      </figure>
+      <figure>
+        <a href="screenshots/simplex_insted.png" target="_blank"><img src="screenshots/simplex_insted.png" width="960" height="600" alt="SIMPLEX.PRG Full-Screen Instrument Editor"></a>
+        <figcaption>Full-screen Instrument Editor: 58-step volume/buzzer/tone-off envelope graph, 8 quick presets, <code>[RND]</code> LFSR patch mutator, 16-step ARP &amp; NOZ editors, and live piano audition.</figcaption>
+      </figure>
+      <figure>
+        <a href="screenshots/simplex_splash.png" target="_blank"><img src="screenshots/simplex_splash.png" width="960" height="600" alt="SIMPLEX.PRG Hardware Faceplate Boot Splash"></a>
+        <figcaption>Native 320&times;80 16-color Atari ST hardware synth boot splash screen.</figcaption>
+      </figure>
+    </div>
+
+    <div class="two-col">
+      <div class="box">
+        <h3>Key Tracker &amp; Sequencing Features</h3>
+        <ul>
+          <li><strong>Master Tempo Header</strong>: Adjustable Master Speed (<code>01..1F</code>, live BPM display) saved inside the <code>.1CH</code> header (<code>seq[255]='T'</code>) — 100% backward-compatible and frees Row 0 for Groove or STe EQ.</li>
+          <li><strong>MPC-3000 Swing Groove (<code>G50–G75</code>)</strong>: Authentic Roger Linn 50%–75% 16th-note swing directly in the 50 Hz engine.</li>
+          <li><strong>Ghost Echo (<code>Bxy</code>)</strong>: Automatic 1-channel delayed ghost-note echoes with configurable row delay and attenuation.</li>
+          <li><strong>Performance FX</strong>: <code>3xx</code> smooth Tone Portamento glide, <code>0xy</code> 50 Hz C64 fast chord arpeggios, <code>6xx</code> acid cutoff / vowel / chord knob, <code>5Ex</code> bitcrush grit, <code>5Fx</code> wavetable morph, <code>5Dx</code> vinyl brake, <code>9xx</code> retrigger.</li>
+          <li><strong>Custom Instrument Names (<code>NAM1</code>)</strong>: Click-to-rename 12-character labels in both Main Screen and Instrument Editor, saved in <code>.1CH</code> and <code>.SN1</code> files.</li>
+          <li><strong>Atari ST SNDH v2.2 Export</strong>: Convert any <code>.1CH</code> song into a standalone <code>.snd</code> SNDH file using <code>CH1SNDH.PRG</code>.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>SIMPSTE.PRG Atari STe LMC1992 EQ (<code>Lxy</code>)</h3>
+        <ul>
+          <li><strong>Hardware Microwire Control</strong>: Writes 11-bit frames to <code>$FFFF8922/$8924</code> in ~16 &micro;s with zero latency.</li>
+          <li><strong><code>Lbt</code> (<code>b,t = 0..C</code>)</strong>: Set <strong>Bass + Treble</strong> in one command (<code>0</code> = -12 dB, <code>6</code> = 0 dB flat, <code>C</code> = +12 dB in 2 dB steps; e.g. <code>L66</code> flat, <code>LC8</code> bass boost).</li>
+          <li><strong><code>LD0..LDC</code></strong>: Set <strong>Bass only</strong> from <code>-12 dB</code> to <code>+12 dB</code> (<code>LD6</code> = 0 dB).</li>
+          <li><strong><code>LE0..LEC</code></strong>: Set <strong>Treble only</strong> from <code>-12 dB</code> to <code>+12 dB</code> (<code>LE6</code> = 0 dB).</li>
+          <li><strong><code>LF0..LFE</code></strong>: Hardware <strong>Stereo Pan</strong> (<code>LF0</code> Hard Left, <code>LF7</code> Center, <code>LFE</code> Hard Right).</li>
+          <li><strong><code>LFF</code></strong>: Full flat reset (Bass = 0 dB, Treble = 0 dB, Pan = Center, Master = 0 dB).</li>
+          <li><strong>100% ST/STFM Safe</strong>: Detects STe hardware at startup and safely ignores <code>Lxy</code> on non-STe machines.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVEX -->
+  <section id="livex" class="prog livex">
+    <div class="prog-header">
+      <h2>LIVEX.PRG</h2>
+      <span class="prog-tag">LIVE PERFORMANCE &amp; ATARI STE LMC1992 EQ DECK</span>
+    </div>
+    <p>
+      <strong>LIVEX.PRG</strong> is a dedicated, zero-flicker live performance deck for replaying
+      Simplex <code>.1CH</code> tunes on stage or in the studio. Built around a pure 50 Hz VBL
+      engine (audio executes first every VBL for rock-solid timing), it gives instant tactile control
+      over instrument stems, pattern looping, tempo, groove, and Atari STe hardware EQ.
+    </p>
+
+    <div class="shot-grid">
+      <figure>
+        <a href="screenshots/livex_main.png" target="_blank"><img src="screenshots/livex_main.png" width="960" height="600" alt="LIVEX.PRG Live Performance and STe EQ Deck"></a>
+        <figcaption>LIVEX.PRG live deck (320&times;200&times;16): 16-pad Mute/Solo bank with live trigger LEDs, 64-pattern Launch Matrix, DJ Tempo/Groove/Brake strip, and live Atari STe LMC1992 BASS (+06 dB) / TREB (+04 dB) / PAN sliders.</figcaption>
+      </figure>
+      <figure>
+        <a href="screenshots/livex_splash.png" target="_blank"><img src="screenshots/livex_splash.png" width="960" height="600" alt="LIVEX.PRG Hardware Deck Boot Splash"></a>
+        <figcaption>Native 320&times;112 16-color Atari ST hardware deck boot splash (~2.2s or skip on key/click).</figcaption>
+      </figure>
+    </div>
+
+    <div class="two-col">
+      <div class="box">
+        <h3>Live Performance Controls</h3>
+        <ul>
+          <li><strong>32-Instrument MUTE &amp; SOLO</strong>: Left-click (or keys <code>1–8</code>, <code>Q–I</code>) to mute any instrument on the fly; right-click to solo; <code>TAB</code> switches Banks <code>01–16</code> / <code>17–32</code>; <code>[ALL]</code> unmutes all.</li>
+          <li><strong>Pattern Loop &amp; Launch Queue</strong>: Toggle <code>[LOOP]</code> (<code>L</code>) to lock the current pattern seamlessly; click any pattern pad <code>P00–P3F</code> to queue (LMB) or jump immediately (RMB).</li>
+          <li><strong>DJ Strip</strong>: Real-time Tempo (<code>SPD -/+</code>), live MPC-3000 Groove cycling (<code>G50–G75</code>), Hold-to-Vinyl-Brake (<code>[BRK]</code>), and <code>[RST]</code> to snap back to song defaults.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Interactive STe LMC1992 EQ &amp; Safe Loader</h3>
+        <ul>
+          <li><strong>Hardware EQ Sliders</strong>: Drag <code>BASS</code> (<code>-12..+12 dB</code>), <code>TREB</code> (<code>-12..+12 dB</code>), and <code>PAN</code> (<code>LEFT / CTR / RGHT</code>) in real time; sliders also track <code>Lxy</code> commands embedded in songs!</li>
+          <li><strong>4 Instant EQ Presets</strong>: One-click <code>FLAT</code>, <code>SUB</code>, <code>RADI</code>, and <code>CLUB</code> curves.</li>
+          <li><strong>Staged GEM <code>.1CH</code> Loader</strong>: Loads into a 128 KB staging buffer and validates structure before committing so a corrupt file can never crash or wipe a live set. Supports command-line autoload and <code>NAM1</code> names.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRISYNTH -->
+  <section id="trisynth" class="prog trisynth">
+    <div class="prog-header">
+      <h2>TRISYNTH.PRG</h2>
+      <span class="prog-tag">3-OSCILLATOR MONOPHONIC YM2149 + SID MIDI SYNTHESIZER</span>
+    </div>
+    <p>
+      <strong>TRISYNTH.PRG</strong> turns any Atari ST / STe into a live, playable 3-oscillator
+      monophonic hardware synthesizer driven via the built-in <strong>MIDI IN</strong> port
+      (<code>$FFFFFC04/$FC06</code>, 31,250 baud) or the Atari ST QWERTY / on-screen piano keyboard.
+      Its 200 Hz MFP Timer C modulation engine drives YM2149 hardware buzzers, square + noise, and
+      high-speed MFP Timer SID-PWM synthesis simultaneously.
+    </p>
+
+    <div class="shot-grid">
+      <figure>
+        <a href="screenshots/trisynth_main.png" target="_blank"><img src="screenshots/trisynth_main.png" width="960" height="600" alt="TRISYNTH.PRG 3-Oscillator YM2149 + SID MIDI Synthesizer"></a>
+        <figcaption>TRISYNTH.PRG studio faceplate (320&times;200&times;16): <code>OSC1 BUZZER</code>, <code>OSC2 SQUARE</code> + Noise, <code>OSC3 SID-VX</code>, <code>UNIVERSAL ADSR</code> curve display, 8 presets, MIDI Learn, and interactive keyboard.</figcaption>
+      </figure>
+    </div>
+
+    <div class="two-col">
+      <div class="box">
+        <h3>3-Oscillator Hybrid Architecture</h3>
+        <ul>
+          <li><strong>OSC 1 — YM2149 Hardware Buzzer</strong>: Pure Saw, Triangle, Sync, Acid, and harmonic buzzer modes with <code>-2..+2</code> octave, fine tune, <code>MOD</code> depth, and <code>AUTO MOD</code>.</li>
+          <li><strong>OSC 2 — Square + Noise</strong>: Classic YM2149 square oscillator with independent octave, fine detune, level, and mixable LFSR noise generator.</li>
+          <li><strong>OSC 3 — SID-VX (MFP Timer SID-PWM)</strong>: Commodore 64–style high-rate MFP Timer volume/PWM gating (<code>HARD 50%</code> and variable pulse/mod modes) with independent octave, fine tune, level, and mod depth.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Modulation, MIDI &amp; Studio Workflow</h3>
+        <ul>
+          <li><strong>Universal ADSR &amp; Live Curve</strong>: Real-time Attack, Decay, Sustain, and Release sliders with live graphical envelope preview running at 200 Hz.</li>
+          <li><strong>Full MIDI Control</strong>: <code>CH:OMNI</code> or channel select, Last-Note Priority mono note stack with Legato <code>GLD</code> (portamento glide), Pitch Bend, Mod Wheel, Program Change, and one-click <strong>MIDI CC Learn (<code>LRN</code>)</strong> + Panic (<code>KILL</code>).</li>
+          <li><strong>8 Instant Patch Slots</strong>: Switch presets <code>1–8</code> directly from the header bar; double-buffered flicker-free GUI.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 SYNTH ENGINES -->
+  <section id="engines" class="prog simplex">
+    <div class="prog-header">
+      <h2>SIMPLEX / SIMPSTE / LIVEX — ALL 20 SYNTH ENGINES</h2>
+      <span class="prog-tag">100% 50 HZ VBL &bull; ZERO MFP AUDIO TIMERS</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Hex</th><th>Name</th><th>Character &amp; Synthesis Technique</th><th><code>6xx</code> Knob</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>00</code></td><td>TONE INST</td><td>Classic YM2149 square wave + noise &amp; C64 50 Hz fast arpeggios / <code>3xx</code> glide</td><td>&mdash;</td></tr>
+          <tr><td><code>01</code></td><td>SAW 303</td><td>Classic Atari ST hardware-envelope sawtooth buzzer bass &amp; lead (<code>$08</code>)</td><td>Detune</td></tr>
+          <tr><td><code>02</code></td><td>TRI SUB</td><td>Smooth triangle buzzer (1 octave lower — deep 65.1 Hz kicks &amp; subs, <code>$0A</code>)</td><td>Detune</td></tr>
+          <tr><td><code>03</code></td><td>ACID SYNC</td><td>Hard-sync buzzer with sharp harmonic bite</td><td>Sync offset</td></tr>
+          <tr><td><code>04</code></td><td>SUB ACID</td><td>Thick sub-octave bass buzzer</td><td>Detune</td></tr>
+          <tr><td><code>05</code></td><td>REESE 5TH</td><td>Power-fifth chord buzzer</td><td>Detune</td></tr>
+          <tr><td><code>06</code></td><td>MEOW VOX</td><td>Formant talkbox / vocal squelch buzzer</td><td><code>601–609</code> vowel</td></tr>
+          <tr><td><code>07</code></td><td>RING GONG</td><td>Metallic ring-mod / clangy bell buzzer</td><td>Detune</td></tr>
+          <tr><td><code>08</code></td><td>JET SAW</td><td>Wide detuned chorus / flanger saw buzzer</td><td>Detune</td></tr>
+          <tr><td><code>09</code></td><td>TUBE OVD</td><td>Hollow / narrow-pulse 3rd-harmonic overdrive buzzer</td><td>Detune</td></tr>
+          <tr><td><code>0A</code></td><td>DUB GROWL</td><td>Rising-saw gritty wavefolder / bitcrushed buzzer (<code>$0C</code>)</td><td>Detune</td></tr>
+          <tr><td><code>0B</code></td><td>SYNC SCRM</td><td>High-harmonic screaming sync lead</td><td>Detune</td></tr>
+          <tr><td><code>0C</code></td><td>ACID 303</td><td>Resonant TB-303 / 8580 acid squelch buzzer</td><td><code>600–60F</code> filter cutoff</td></tr>
+          <tr><td><code>0D</code></td><td>VOX TALK</td><td>Formant-locked talking synth engine</td><td><code>601–609</code> vowel</td></tr>
+          <tr><td><code>0E</code></td><td>DUO CHRD</td><td>Duophonic 1-channel 2-note chord buzzer</td><td><code>600–60F</code> interval</td></tr>
+          <tr><td><code>0F</code></td><td>808 ZAP</td><td>Analog pitch-sweep laser / percussion zap</td><td>Sweep rate</td></tr>
+          <tr><td><code>10</code></td><td>ONESHOT PLK</td><td>One-shot hardware-decay pluck, rimshot, or tom (<code>$00</code>)</td><td><code>601–60F</code> decay</td></tr>
+          <tr><td><code>11</code></td><td>2V CHORD</td><td>Paraphonic 2-voice interval chord buzzer</td><td><code>601–60C</code> (+1..+12 st)</td></tr>
+          <tr><td><code>12</code></td><td>NEURO REESE</td><td>Detuned phase-beating neurofunk / Mentasm Reese bass</td><td>Detune</td></tr>
+          <tr><td><code>13</code></td><td>DX7 FM BELL</td><td>2-operator metallic FM bell &amp; percussion shimmer</td><td><code>601–60F</code> timbre/decay</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SPECS & DEVPAC 3 SOURCE -->
+  <section id="specs" class="prog specs">
+    <div class="prog-header">
+      <h2>TECHNICAL SPECS &amp; DEVPAC 3 SOURCE SUITE</h2>
+      <span class="prog-tag">100% OPEN 68000 ASSEMBLY &bull; CODE/</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Program</th>
+            <th>Binary Size</th>
+            <th>Hardware Target</th>
+            <th>Audio Rate</th>
+            <th>Devpac 3 Source (<code>CODE/</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SIMPLEX.PRG</strong></td>
+            <td>~146.8 KB</td>
+            <td>Atari ST / STFM / STe (512 KB+ RAM)</td>
+            <td>50 Hz VBL (0 MFP audio timers)</td>
+            <td><code>CODE/SIMPLEX/SIMPLEX.S</code> (10 modules, max 53 KB)</td>
+          </tr>
+          <tr>
+            <td><strong>SIMPSTE.PRG</strong></td>
+            <td>~148.3 KB</td>
+            <td>Atari STe / Mega STe (ST/STFM safe)</td>
+            <td>50 Hz VBL + LMC1992 Microwire</td>
+            <td><code>CODE/SIMPSTE/SIMPSTE.S</code> (11 modules, max 53 KB)</td>
+          </tr>
+          <tr>
+            <td><strong>LIVEX.PRG</strong></td>
+            <td>~36.2 KB</td>
+            <td>Atari ST / STFM / STe (512 KB+ RAM)</td>
+            <td>50 Hz VBL + LMC1992 Microwire</td>
+            <td><code>CODE/LIVEX/LIVEX.S</code> (5 modules, max 51 KB)</td>
+          </tr>
+          <tr>
+            <td><strong>TRISYNTH.PRG</strong></td>
+            <td>~52.8 KB</td>
+            <td>Atari ST / STFM / STe + MIDI IN</td>
+            <td>200 Hz Timer C + SID Timers A/B/D</td>
+            <td><code>CODE/TRISYNTH/TRISYNTH.S</code> (5 modules, max 51 KB)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="box">
+        <h3>Minimum Hardware Requirements</h3>
+        <ul>
+          <li><strong>Computer</strong>: Any Atari 520ST, 1040ST/STFM, STe, or Mega STe (also runs cycle-accurately in Hatari).</li>
+          <li><strong>Display</strong>: Atari ST Low Resolution (320&times;200, 16 colors, 50 Hz PAL).</li>
+          <li><strong>Audio</strong>: Stock YM2149 PSG; Atari STe LMC1992 hardware EQ auto-detected on STe.</li>
+          <li><strong>MIDI (TRISYNTH)</strong>: Standard 5-pin DIN Atari ST MIDI IN port (31,250 baud) or built-in QWERTY/mouse keyboard.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Building from Source in HiSoft Devpac 3</h3>
+        <ul>
+          <li>Every project in <code>CODE/</code> is split into clean <code>&lt; 54 KB</code> 7-bit ASCII CRLF <code>.I</code> modules with strict 8.3 GEMDOS filenames.</li>
+          <li>Open <code>SIMPLEX.S</code>, <code>SIMPSTE.S</code>, <code>LIVEX.S</code>, or <code>TRISYNTH.S</code> in Devpac 3 (<code>GENST3.PRG</code>) and press <strong>Alt+A</strong> to assemble directly to <code>.PRG</code> with 0 errors and 0 warnings.</li>
+          <li>Full module manifests and hardware register maps are included in each folder's <code>DOCS.TXT</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>SIMPLEX 1CH Suite &bull; SIMPLEX.PRG &bull; SIMPSTE.PRG &bull; LIVEX.PRG &bull; TRISYNTH.PRG</span>
+  <span>Pure HTML &bull; Zero External Dependencies &bull; Native Atari ST 68000</span>
+</footer>
+
+</body>
+</html>
