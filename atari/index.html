@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Official hardware manual and release page for the SIMPLEX 1CH Atari ST / STe audio suite: SIMPLEX, SIMPSTE, LIVEX v2.0, TRISYNTH, CH1SNDH, and 26 YM2149 synth engines.">
+<meta name="description" content="Official hardware manual and release page for the SIMPLEX 1CH Atari ST / STe audio suite: SIMPLEX, SIMPSTE, LIVEX v2.0, TRISYNTH, CH1SNDH, ULTRA, and 26 YM2149 synth engines.">
 <meta name="color-scheme" content="light">
-<title>SIMPLEX 1CH — Atari ST / STe Audio Software Manual (SIMPLEX, SIMPSTE, LIVEX, TRISYNTH, CH1SNDH)</title>
+<title>SIMPLEX 1CH — Atari ST / STe Audio Software Manual (SIMPLEX, SIMPSTE, LIVEX, TRISYNTH, CH1SNDH, ULTRA)</title>
 <style>
   :root {
     --page-bg: #eef3fb;       /* Bright cool gallery ice */
@@ -50,6 +50,10 @@
   a:hover {
     color: var(--magenta);
     border-bottom-color: var(--magenta);
+  }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--magenta);
+    outline-offset: 2px;
   }
 
   code, kbd, .mono {
@@ -285,6 +289,11 @@
     color: var(--ink);
     margin: 0 0 14px;
   }
+  .cover-sub {
+    margin: 0 0 14px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
 
   .index-ledger {
     width: 100%;
@@ -368,6 +377,10 @@
     margin-bottom: 46px;
     padding-bottom: 38px;
     border-bottom: 2px solid var(--line);
+    scroll-margin-top: 60px;
+  }
+  #ultra {
+    scroll-margin-top: 60px;
   }
   section.chapter:last-child {
     margin-bottom: 0;
@@ -599,6 +612,69 @@
     gap: 20px;
     margin-top: 20px;
   }
+  .dl-subhead {
+    margin: 22px 0 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .dl-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .dl-grid.five {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dl-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid var(--line-hi);
+    border-top: 4px solid var(--cobalt);
+    border-bottom: 1px solid var(--line-hi);
+    background: var(--surface);
+    padding: 15px 16px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  }
+  .dl-card:nth-child(2) { border-top-color: var(--emerald); }
+  .dl-card:nth-child(3) { border-top-color: var(--magenta); }
+  .dl-card:nth-child(4) { border-top-color: var(--violet); }
+  .dl-card:nth-child(5) { border-top-color: var(--orange); }
+  .dl-card:nth-child(6) { border-top-color: var(--cyan); }
+  .dl-card:hover {
+    transform: translateY(-2px);
+    background: #eef4ff;
+    color: var(--ink);
+    border-bottom-color: var(--line-hi);
+  }
+  .dl-card .dl-name {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .dl-card .dl-desc {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+  .dl-card .dl-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--cobalt);
+  }
   .note-card {
     border: 1px solid var(--line-hi);
     border-top: 3px solid var(--emerald);
@@ -642,13 +718,19 @@
   }
   footer.colophon span strong { color: #38f8d4; }
 
+  @media (max-width: 1020px) {
+    .dl-grid, .dl-grid.five {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
   @media (max-width: 860px) {
     .sheet { margin: 0; border: 0; box-shadow: none; }
     .mast-top { padding: 24px 16px; }
     nav.fkeys { padding: 0 8px; }
     nav.fkeys a { padding: 9px 8px; font-size: 0.72rem; }
     .body-pad { padding: 20px 16px; }
-    .cover-spread, .zine-grid, .prog-split, .prog-split.flip, .contact-sheet, .two-notes {
+    .cover-spread, .zine-grid, .prog-split, .prog-split.flip, .contact-sheet, .two-notes, .dl-grid, .dl-grid.five {
       grid-template-columns: 1fr;
     }
     table.key-ref td:first-child { width: auto; white-space: normal; }
@@ -696,6 +778,7 @@
     <a href="#ch1sndh"><span class="fk mono">F5</span>CH1SNDH</a>
     <a href="#engines"><span class="fk mono">F6</span>26 Synth Engines</a>
     <a href="#specs"><span class="fk mono">F7</span>Specs &amp; Source</a>
+    <a href="#downloads"><span class="fk mono">F8</span>Downloads</a>
   </nav>
 
   <main id="main-content" class="body-pad">
@@ -704,17 +787,18 @@
     <div class="cover-spread">
       <div>
         <p class="cover-lead">
-          Five native 68000 Atari ST programs built around one stubborn rule: push the stock
+          Six native 68000 Atari ST programs built around one stubborn rule: push the stock
           <strong>YM2149</strong> and <strong>STe LMC1992</strong> as hard as they can go without
           bloated menus, MFP audio hacks, or modern bloat.
         </p>
-        <p style="margin:0 0 14px; font-size:0.88rem; color:var(--ink-soft);">
+        <p class="cover-sub">
           Compose 1-channel acid, electro, and SID-style tunes in <strong>SIMPLEX</strong> /
           <strong>SIMPSTE</strong>, perform them live with beat-repeat, live 303 filter sweeps, and
           MIDI Clock Out in <strong>LIVEX v2.0</strong>, play your Atari ST as a 3-oscillator
-          hardware MIDI synthesizer with <strong>TRISYNTH</strong>, and pack finished
+          hardware MIDI synthesizer with <strong>TRISYNTH</strong>, pack finished
           <code>.1CH</code> tunes into standalone SNDH v2.2 <code>.snd</code> files with
-          <strong>CH1SNDH</strong>.
+          <strong>CH1SNDH</strong>, and benchmark the 50 Hz VBL raster footprint in
+          <strong>ULTRA.PRG</strong>.
         </p>
 
         <div class="table-wrap">
@@ -752,6 +836,11 @@
               <td>GEM <code>.1CH</code> &rarr; <code>.snd</code> SNDH v2.2 converter &amp; tag editor</td>
               <td class="mono">Low/Med/Hi</td>
             </tr>
+            <tr>
+              <td class="mono">ULTRA.PRG</td>
+              <td>Ultra-fast 68000 <code>DEMOPLAY</code> raster demo (<code>DEMO.1CH</code>)</td>
+              <td class="mono">50 Hz VBL</td>
+            </tr>
           </tbody>
         </table>
         </div>
@@ -759,7 +848,7 @@
 
       <figure class="crt">
         <a href="screenshots/simplex_main.png" target="_blank" rel="noopener noreferrer">
-          <img src="screenshots/simplex_main.png" width="960" height="600" alt="SIMPLEX.PRG Main Tracker Screen">
+          <img src="screenshots/simplex_main.png" width="960" height="600" decoding="async" fetchpriority="high" alt="SIMPLEX.PRG Main Tracker Screen">
         </a>
         <figcaption class="mono">
           <span class="fig-id">FIG 01</span>
@@ -1009,6 +1098,36 @@
           </ul>
         </div>
       </div>
+
+      <h3 class="dl-subhead mono" id="ultra">ULTRA.PRG &mdash; DEMOPLAY 68000 Raster Demo (16.1 KB)</h3>
+      <p class="prog-intro">
+        <strong>ULTRA.PRG</strong> is a self-contained Atari ST raster-bar benchmark demo built
+        around <strong>DEMOPLAY.BIN</strong> (5,044 bytes) &mdash; a stripped-down, ultra-fast
+        MC68000 replayer specialized for <code>DEMO.1CH</code>. Calling the register-free
+        <code>play_fast</code> entry point (<code>DEMOPLAY.BIN+12</code>) keeps the live 50 Hz VBL
+        red raster bar razor-thin on a stock 8 MHz 68000 with zero MFP audio timers.
+      </p>
+
+      <div class="prog-split">
+        <div>
+          <ul class="spec-list">
+            <li><strong>Razor-Thin 50 Hz VBL Raster Time</strong> &mdash; Flashes <code>$FFFF8240</code> red around <code>DEMOPLAY.BIN+12</code> (<code>play_fast</code>) synced to the visible display beam (<code>$FFFF8209</code>) so you see the exact real-time 68000 CPU footprint.</li>
+            <li><strong>Specialized <code>DEMOPLAY.BIN</code> Core (5,044 B)</strong> &mdash; Retains only the engines used by <code>DEMO.1CH</code> (<code>00</code> square, <code>06</code> vocal, <code>0C</code> acid, <code>11</code> dual chord, <code>14&ndash;17</code> TR-909 drums, <code>18&ndash;19</code> Moog bass/reso) and active FX (<code>3xx</code>, <code>6xx</code>, <code>9xx</code>, <code>Bxy</code>, <code>Gxx</code>).</li>
+            <li><strong>Embedded <code>DEMO.1CH</code> Showcase</strong> &mdash; Plays the upgraded C-minor acid/funk demo featuring TR-909 drums, Moog sub/reso bass, and 303 filter synth with modern <code>'P'</code> precision tuning.</li>
+            <li><strong>Clean GEM / TOS Exit</strong> &mdash; Press <kbd>SPACE</kbd> or <kbd>ESC</kbd> to silence the YM2149, restore the palette and keyclick, and return cleanly to the GEM desktop without stray VT52 cursors.</li>
+          </ul>
+        </div>
+
+        <figure class="crt">
+          <a href="screenshots/ultra_main.png" target="_blank" rel="noopener noreferrer">
+            <img src="screenshots/ultra_main.png" width="640" height="400" loading="lazy" decoding="async" alt="ULTRA.PRG DEMOPLAY 68000 Raster Demo running on Atari ST with live red VBL CPU raster bar">
+          </a>
+          <figcaption class="mono">
+            <span class="fig-id">FIG 08</span>
+            <span>ULTRA.PRG — Real Atari ST capture showing the ~2-scanline red play_fast VBL raster bar</span>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- CHAPTER 06: 26 SYNTH ENGINES -->
@@ -1114,6 +1233,13 @@
               <td>Low / Med / High &bull; SNDH v2.2 <code>.SND</code></td>
               <td class="mono">CODE/CH1SNDH/CH1SNDH.S</td>
             </tr>
+            <tr>
+              <td class="mono"><strong>ULTRA.PRG</strong></td>
+              <td class="mono">16.1 KB</td>
+              <td>Atari ST / STFM / STe (512 KB+)</td>
+              <td>50 Hz VBL <code>DEMOPLAY.BIN+12</code> Raster Demo</td>
+              <td class="mono">CODE/REPLAYER/ULTRA.S</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -1139,11 +1265,97 @@
       </div>
     </section>
 
+    <!-- CHAPTER 08: DOWNLOADS -->
+    <section id="downloads" class="chapter">
+      <div class="chap-bar">
+        <h2><span class="chap-num blue mono">08</span>Latest Atari ST Downloads</h2>
+        <span class="chap-meta mono">Binaries, 180-Preset Pack &amp; PDF Manuals &bull; WEB/download/</span>
+      </div>
+
+      <h3 class="dl-subhead mono">Atari ST Binaries &amp; Instrument Pack</h3>
+      <div class="dl-grid five">
+        <a class="dl-card" href="download/SIMPLEX.PRG" download="SIMPLEX.PRG">
+          <div>
+            <div class="dl-name mono">SIMPLEX.PRG</div>
+            <div class="dl-desc">1-Channel YM2149 Tracker (ST / STFM / STe) &bull; 26 Synth Engines</div>
+          </div>
+          <div class="dl-meta mono"><span>172.9 KB</span><span>GET &darr;</span></div>
+        </a>
+        <a class="dl-card" href="download/SIMPSTE.PRG" download="SIMPSTE.PRG">
+          <div>
+            <div class="dl-name mono">SIMPSTE.PRG</div>
+            <div class="dl-desc">Atari STe Edition &bull; Studio Emerald UI &amp; LMC1992 Hardware EQ</div>
+          </div>
+          <div class="dl-meta mono"><span>174.4 KB</span><span>GET &darr;</span></div>
+        </a>
+        <a class="dl-card" href="download/LIVEX.PRG" download="LIVEX.PRG">
+          <div>
+            <div class="dl-name mono">LIVEX.PRG</div>
+            <div class="dl-desc">Live Performance Deck v2.0 &bull; 4-Slot Setlist, FX &amp; MIDI Clock</div>
+          </div>
+          <div class="dl-meta mono"><span>42.4 KB</span><span>GET &darr;</span></div>
+        </a>
+        <a class="dl-card" href="download/CH1SNDH.PRG" download="CH1SNDH.PRG">
+          <div>
+            <div class="dl-name mono">CH1SNDH.PRG</div>
+            <div class="dl-desc">GEM <code>.1CH</code> &rarr; SNDH v2.2 <code>.SND</code> Converter (Low/Med/High)</div>
+          </div>
+          <div class="dl-meta mono"><span>18.4 KB</span><span>GET &darr;</span></div>
+        </a>
+        <a class="dl-card" href="download/ULTRA.PRG" download="ULTRA.PRG">
+          <div>
+            <div class="dl-name mono">ULTRA.PRG</div>
+            <div class="dl-desc">Ultra-Fast 68000 <code>DEMOPLAY</code> Raster Demo + Embedded <code>DEMO.1CH</code></div>
+          </div>
+          <div class="dl-meta mono"><span>16.1 KB</span><span>GET &darr;</span></div>
+        </a>
+        <a class="dl-card" href="download/INST_180.ZIP" download="INST_180.ZIP">
+          <div>
+            <div class="dl-name mono">INST_180.ZIP</div>
+            <div class="dl-desc">180 Verified <code>.SN1</code> Presets (BASS, DRUMS, EFX, LEAD, RISE, ARPS)</div>
+          </div>
+          <div class="dl-meta mono"><span>27.9 KB</span><span>ZIP &darr;</span></div>
+        </a>
+      </div>
+
+      <h3 class="dl-subhead mono">Official Hardware PDF Manuals</h3>
+      <div class="dl-grid">
+        <a class="dl-card" href="download/SIMPLEX.PDF" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="dl-name mono">SIMPLEX.PDF</div>
+            <div class="dl-desc">Complete SIMPLEX Tracker Manual &bull; 26 Synth Engines, FX &amp; Pro Recipes</div>
+          </div>
+          <div class="dl-meta mono"><span>351.4 KB</span><span>PDF &darr;</span></div>
+        </a>
+        <a class="dl-card" href="download/SIMPSTE.PDF" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="dl-name mono">SIMPSTE.PDF</div>
+            <div class="dl-desc">SIMPSTE Manual &bull; Atari STe LMC1992 EQ (<code>Lxy</code>) &amp; Studio Emerald Guide</div>
+          </div>
+          <div class="dl-meta mono"><span>357.1 KB</span><span>PDF &darr;</span></div>
+        </a>
+        <a class="dl-card" href="download/LIVEX.PDF" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="dl-name mono">LIVEX.PDF</div>
+            <div class="dl-desc">LIVEX v2.0 Stage Manual &bull; Setlists, Beat-Repeat, FLT &amp; MIDI Clock</div>
+          </div>
+          <div class="dl-meta mono"><span>122.4 KB</span><span>PDF &darr;</span></div>
+        </a>
+        <a class="dl-card" href="download/TRISYNTH.PDF" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="dl-name mono">TRISYNTH.PDF</div>
+            <div class="dl-desc">TRISYNTH Manual &bull; 3-Osc YM2149 + SID-VX MIDI Synth &amp; <code>.3SN</code> Banks</div>
+          </div>
+          <div class="dl-meta mono"><span>80.4 KB</span><span>PDF &darr;</span></div>
+        </a>
+      </div>
+    </section>
+
   </main>
 
   <div class="raster-strip" aria-hidden="true"></div>
   <footer class="colophon mono">
-    <span><strong>SIMPLEX 1CH SUITE</strong> &bull; SIMPLEX.PRG &bull; SIMPSTE.PRG &bull; LIVEX.PRG v2.0 &bull; TRISYNTH.PRG &bull; CH1SNDH.PRG</span>
+    <span><strong>SIMPLEX 1CH SUITE</strong> &bull; SIMPLEX.PRG &bull; SIMPSTE.PRG &bull; LIVEX.PRG v2.0 &bull; TRISYNTH.PRG &bull; CH1SNDH.PRG &bull; ULTRA.PRG</span>
     <span>ZERO EXTERNAL ASSETS &bull; 100% MC68000 ASM &bull; ATARI ST DEMOSCENE</span>
   </footer>
 
